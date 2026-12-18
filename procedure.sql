@@ -36,7 +36,7 @@ CREATE PROCEDURE get_team_spend(
 )
 BEGIN
   SELECT SUM(amount) AS total_spent_eur
-  from transactions WHERE team_id = p_team_id AND direction = 'DEBIT' AND status = 'SUCCESS';
+  from transactions WHERE team_id = p_team_id AND direction = 'DEBIT' AND status = 'SUCCESS' AND DATE_FORMAT(txn_time, '%Y-%m') = p_month;
 END //
 
 DELIMITER ;

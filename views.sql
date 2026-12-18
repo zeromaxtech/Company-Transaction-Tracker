@@ -20,13 +20,14 @@ SELECT * FROM monthly_cashflow;
  CREATE VIEW team_spend AS
   SELECT 
     t.team_name,t.monthly_budget AS budget,
-    SUM(tr.amount) AS spent
+	SUM(tr.amount) AS spent,
+    SUM(tr.amount) - t.monthly_budget AS over_by
     from  teams t
     JOIN transactions tr ON t.team_id = tr.team_id
     WHERE tr.direction = 'DEBIT'
        AND tr.status = 'SUCCESS'
        AND DATE_FORMAT(tr.txn_time,'%Y-%m') = '2026-11'
        GROUP BY t.team_name, t.monthly_budget;
-       
-SELECT * FROM team_spend;
+
+
  
