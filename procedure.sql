@@ -2,7 +2,6 @@
  Q1  Does the account balance update automatically after a successful payment?
  */
  
- USE Company_Transcation_Tracker;
 
  DELIMITER //
  
@@ -24,6 +23,8 @@ BEGIN
 END //
 DELIMITER ;
 
+CALL add_payment(2, 1, 1000.00, 'CloudHost GmbH', 'REF0016');
+
 /*
 Q2 How much did a specific team spend in a given month?
 */
@@ -35,16 +36,12 @@ CREATE PROCEDURE get_team_spend(
 )
 BEGIN
   SELECT SUM(amount) AS total_spent_eur
-  FROM transactions
-  WHERE team_id = p_team_id
-    AND direction = 'DEBIT'
-    AND status = 'SUCCESS'
-    AND DATE_FORMAT(txn_time, '%Y-%m') = p_month;
+  from transactions WHERE team_id = p_team_id AND direction = 'DEBIT' AND status = 'SUCCESS';
 END //
 
 DELIMITER ;
 
+
 CALL get_team_spend(4, '2026-11');
 CALL get_team_spend(2, '2026-11');  
 
-CALL add_payment(2, 1, 1000.00, 'CloudHost GmbH', 'REF0016');

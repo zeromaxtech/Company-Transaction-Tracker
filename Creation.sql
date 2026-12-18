@@ -1,12 +1,12 @@
 SHOW DATABASES;
 
-CREATE DATABASE Company_Transcation_Tracker;
+Create  DATABASE  Company_Transcation_Tracker;
 
 USE Company_Transcation_Tracker;
 SHOW TABLES;
 
-CREATE TABLE teams (team_id INT AUTO_INCREMENT PRIMARY KEY, team_name VARCHAR(60) NOT NULL UNIQUE, monthly_budget DECIMAL(12,2) NOT NULL DEFAULT 0.00, 
- CHECK (monthly_budget >= 0) );
+CREATE TABLE teams (team_id INT AUTO_INCREMENT PRIMARY KEY, team_name VARCHAR(60) NOT NULL UNIQUE, monthly_budget DECIMAL(12,2) NOT NULL DEFAULT 0.00,  
+					CHECK (monthly_budget >= 0) );
 
 
 CREATE TABLE banks (bank_id INT PRIMARY KEY, bank_name VARCHAR(80) NOT NULL UNIQUE,BIC VARCHAR(12)); 
@@ -24,7 +24,7 @@ CREATE TABLE accounts (account_id INT PRIMARY KEY,bank_name VARCHAR(80),account_
 CREATE TABLE transactions (txn_id INT PRIMARY KEY,account_id INT NOT NULL,app_id INT NULL,bank_id INT NULL,category_id INT NOT NULL,
 						   team_id INT NULL,reference_no VARCHAR(30) NOT NULL UNIQUE,direction VARCHAR(6) NOT NULL,amount DECIMAL(12,2) NOT NULL,
 						   status VARCHAR(10) NOT NULL DEFAULT 'PENDING',txn_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,counterparty_name VARCHAR(100),
-                           CHECK (direction IN ('CREDIT', 'DEBIT')),CHECK (amount > 0),CHECK (status IN ('SUCCESS', 'FAILED', 'PENDING', 'REVERSED')),CHECK (direction = 'CREDIT' OR team_id IS NOT NULL),
+                           CHECK (direction IN ('CREDIT', 'DEBIT')),CHECK (amount > 0),CHECK (status IN ('Success', 'Failed', 'Pending' )),CHECK (direction = 'CREDIT' ),
 						   FOREIGN KEY (account_id) REFERENCES accounts(account_id) ON DELETE RESTRICT,
                            FOREIGN KEY (app_id) REFERENCES payment_apps(app_id) ON DELETE RESTRICT,
                            FOREIGN KEY (bank_id) REFERENCES banks(bank_id) ON DELETE RESTRICT,

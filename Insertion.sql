@@ -1,18 +1,16 @@
 USE Company_Transcation_Tracker;
 
-INSERT INTO teams(team_id,team_name,monthy_budget) VALUES
+
+INSERT INTO teams(team_id,team_name,monthly_budget) VALUES
   (1, 'Operations', 8000.00),
   (2, 'Engineering', 12000.00),
   (3, 'Marketing', 6000.00),
   (4, 'Sales', 5000.00);
   
 INSERT INTO banks(bank_id,bank_name,BIC) VALUES
-  (1, 'Deutsche Bank', 'DBMXXX'),
-  (2, 'Commerzbank', 'COBMXXX'),
-  (3, 'Sparkasse Berlin', 'BELADEXXX');
-  
-INSERT INTO payment_apps (app_id, app_name, provider) VALUES
-  (1, 'BizPay', 'Partner bank');
+  (1, 'Deutsche Bank', 'DBMXXX');
+
+INSERT INTO payment_apps (app_id, app_name, provider) VALUES (1, 'BizPay', 'Partner bank');
   
   INSERT INTO categories (category_id, category_name, category_type, purpose) VALUES
   (1, 'Software Subscriptions', 'EXPENSE', 'Cloud hosting'),
@@ -21,8 +19,7 @@ INSERT INTO payment_apps (app_id, app_name, provider) VALUES
   (4, 'Client Payments', 'INCOME', 'Customer payments for services delivered'),
   (5, 'Office and Equipment', 'EXPENSE', 'Office expense');
   
-INSERT INTO accounts (account_id, bank_name, account_number, balance) VALUES
-  (1, 'Deutsche Bank', 'DEMO-ACC-001', 10000.00);
+INSERT INTO accounts (account_id, bank_name, account_number, balance) VALUES (1, 'Deutsche Bank', 'DEMO-ACC-001', 10000.00);
   
 INSERT INTO transactions (
   txn_id, account_id, app_id, bank_id, category_id, team_id,

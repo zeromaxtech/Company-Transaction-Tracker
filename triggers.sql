@@ -1,5 +1,5 @@
 /* TRIGGER 
-   Q1  Update account balance automatically after INSERT
+   Q1  Update account balance automatically after INSERT using a trigger
    */
 
 USE Company_Transcation_Tracker;
@@ -24,6 +24,9 @@ BEGIN
 DELIMITER ;
 
 SELECT balance FROM accounts WHERE account_id = 1;
+CALL add_payment(2, 1, 1000.00, 'CloudHost GmbH', 'REF0016');
+SELECT balance FROM accounts WHERE account_id = 1;
+
 
 /*
 Q2  What happens if a team tries to pay  more than the account holds?
@@ -52,4 +55,5 @@ BEGIN
 DELIMITER ;
 
         
-	
+CALL add_payment(1, 1, 99999.00, 'Expensive Vendor', 'REF0021');
+

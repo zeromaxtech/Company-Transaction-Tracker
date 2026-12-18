@@ -8,8 +8,8 @@ SELECT
   reference_no,
   direction,
   amount AS amount_eur,
-  counterparty_name
-FROM transactions
+  counterparty_name 
+from transactions
 WHERE status = 'SUCCESS'
   AND amount > ( SELECT AVG(amount) FROM transactions WHERE status = 'SUCCESS') ORDER BY txn_id;
 
